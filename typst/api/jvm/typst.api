@@ -257,6 +257,8 @@ public final class io/github/phfneves/typst/Typst : java/lang/AutoCloseable {
 	public fun close ()V
 	public final fun compile (Lio/github/phfneves/typst/CompileRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun compilePdf (Lio/github/phfneves/typst/CompileRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun evictCache (ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun evictCache$default (Lio/github/phfneves/typst/Typst;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public final fun fontFamilies (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun listFiles (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun listPackages (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;

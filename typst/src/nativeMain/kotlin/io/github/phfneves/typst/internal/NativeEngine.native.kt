@@ -14,6 +14,7 @@ import io.github.phfneves.typst.cinterop.typst_kmp_engine_vfs_clear_packages
 import io.github.phfneves.typst.cinterop.typst_kmp_engine_vfs_put
 import io.github.phfneves.typst.cinterop.typst_kmp_engine_vfs_put_package
 import io.github.phfneves.typst.cinterop.typst_kmp_engine_vfs_remove
+import io.github.phfneves.typst.cinterop.typst_kmp_evict_cache
 import io.github.phfneves.typst.cinterop.typst_kmp_result_blob
 import io.github.phfneves.typst.cinterop.typst_kmp_result_blob_count
 import io.github.phfneves.typst.cinterop.typst_kmp_result_free
@@ -94,6 +95,11 @@ internal actual class NativeEngine private constructor(configJson: String) {
         val count = typst_kmp_engine_vfs_clear_packages(alive(), error.ptr)
         if (count < 0) fail(error, "Failed to clear the packages.")
         count
+    }
+
+    actual suspend fun evictCache(maxAge: Int) {
+        alive()
+        typst_kmp_evict_cache(maxAge.toULong())
     }
 
     actual suspend fun inspect(): String = memScoped {

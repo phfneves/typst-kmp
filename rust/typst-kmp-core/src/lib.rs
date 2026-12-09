@@ -32,7 +32,9 @@ pub mod vfs;
 pub mod world;
 
 pub use cancel::{CancelToken, CANCELLED};
-pub use engine::{compile_json, inspect_json, response_json, CompileOutcome, TypstEngine};
+pub use engine::{
+    compile_json, evict_cache, inspect_json, response_json, CompileOutcome, TypstEngine,
+};
 pub use protocol::{CompileRequest, CompileResponse, EngineConfig, Missing};
 
 /// Builds an engine from its JSON configuration.

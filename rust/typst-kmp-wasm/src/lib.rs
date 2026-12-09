@@ -110,6 +110,14 @@ impl TypstKmpEngine {
         Ok(engine.vfs_clear_packages() as u32)
     }
 
+    /// Evicts from Typst's process-wide memoisation cache every result unused for more than
+    /// `max_age` compilations; `0` empties it. A method only so the worker can reach it: the
+    /// cache belongs to the module, not to this engine.
+    #[wasm_bindgen(js_name = evictCache)]
+    pub fn evict_cache(&self, max_age: u32) {
+        typst_kmp_core::evict_cache(max_age as usize);
+    }
+
     /// What the engine holds, as JSON.
     pub fn inspect(&self) -> Result<String, JsError> {
         let engine = self.inner.try_borrow().map_err(error_reentrant)?;

@@ -37,6 +37,20 @@ pub struct CompileOutcome {
 /// How many compilations a memoised result may go unused before it is evicted.
 const CACHE_MAX_AGE: usize = 10;
 
+/// Evicts from Typst's memoisation cache every result unused for more than `max_age`
+/// compilations; `0` empties it.
+///
+/// The cache is process-wide, not per engine: it holds decoded images and evaluated data from
+/// every engine's recent compilations, and freeing an engine does not touch it. Each compilation
+/// already trims it with [`CACHE_MAX_AGE`], but only *during* a compilation, so whatever the last
+/// ones memoised stays resident until something compiles again. Call this when no more
+/// compilations are coming for a while, or when the process is short of memory.
+///
+/// Safe to call while other compilations run: they only lose cached work and recompute it.
+pub fn evict_cache(max_age: usize) {
+    typst::comemo::evict(max_age);
+}
+
 pub struct TypstEngine {
     fonts: Fonts,
     vfs: Vfs,

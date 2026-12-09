@@ -57,6 +57,9 @@ internal object TypstNative {
 
     external fun inspect(handle: Long): String
 
+    /** Takes no handle: the cache belongs to the process, not to an engine. */
+    external fun evictCache(maxAge: Int)
+
     external fun nativeVersion(): String
 }
 
@@ -78,6 +81,11 @@ internal actual class NativeEngine private constructor(configJson: String) {
     actual suspend fun vfsClearFiles(): Int = TypstNative.vfsClearFiles(alive())
 
     actual suspend fun vfsClearPackages(): Int = TypstNative.vfsClearPackages(alive())
+
+    actual suspend fun evictCache(maxAge: Int) {
+        alive()
+        TypstNative.evictCache(maxAge)
+    }
 
     actual suspend fun inspect(): String = TypstNative.inspect(alive())
 
