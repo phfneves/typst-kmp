@@ -325,6 +325,7 @@ final class io.github.phfneves.typst/Typst : kotlin/AutoCloseable { // io.github
     final suspend fun clearPackages(): kotlin/Int // io.github.phfneves.typst/Typst.clearPackages|clearPackages(){}[0]
     final suspend fun compile(io.github.phfneves.typst/CompileRequest): io.github.phfneves.typst/CompileResult // io.github.phfneves.typst/Typst.compile|compile(io.github.phfneves.typst.CompileRequest){}[0]
     final suspend fun compilePdf(io.github.phfneves.typst/CompileRequest): kotlin/ByteArray // io.github.phfneves.typst/Typst.compilePdf|compilePdf(io.github.phfneves.typst.CompileRequest){}[0]
+    final suspend fun evictCache(kotlin/Int = ...) // io.github.phfneves.typst/Typst.evictCache|evictCache(kotlin.Int){}[0]
     final suspend fun fontFamilies(): kotlin.collections/List<kotlin/String> // io.github.phfneves.typst/Typst.fontFamilies|fontFamilies(){}[0]
     final suspend fun listFiles(): kotlin.collections/List<io.github.phfneves.typst/VfsEntry> // io.github.phfneves.typst/Typst.listFiles|listFiles(){}[0]
     final suspend fun listPackages(): kotlin.collections/List<io.github.phfneves.typst/PackageSpec> // io.github.phfneves.typst/Typst.listPackages|listPackages(){}[0]

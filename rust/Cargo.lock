@@ -2615,6 +2615,7 @@ dependencies = [
 name = "typst-kmp-core"
 version = "0.1.0"
 dependencies = [
+ "comemo",
  "flate2",
  "memmap2",
  "serde",

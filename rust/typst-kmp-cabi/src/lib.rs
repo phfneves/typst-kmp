@@ -234,6 +234,13 @@ pub unsafe extern "C" fn typst_kmp_engine_vfs_clear_packages(
     })
 }
 
+/// Evicts from Typst's process-wide memoisation cache every result unused for more than
+/// `max_age` compilations; `0` empties it. Takes no engine because the cache belongs to no engine.
+#[no_mangle]
+pub extern "C" fn typst_kmp_evict_cache(max_age: usize) {
+    let _ = catch_unwind(AssertUnwindSafe(|| typst_kmp_core::evict_cache(max_age)));
+}
+
 /// What the engine holds, as a NUL-terminated UTF-8 JSON string. The caller releases it with
 /// [`typst_kmp_string_free`]. Returns null on failure.
 #[no_mangle]

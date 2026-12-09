@@ -31,6 +31,12 @@ internal expect class NativeEngine {
     /** Removes every package; returns how many packages were removed. */
     suspend fun vfsClearPackages(): Int
 
+    /**
+     * Evicts from Typst's process-wide memoisation cache every result unused for more than
+     * [maxAge] compilations; `0` empties it.
+     */
+    suspend fun evictCache(maxAge: Int)
+
     /** What the engine holds, as the JSON `typst-kmp-core` produces for an inspection. */
     suspend fun inspect(): String
 

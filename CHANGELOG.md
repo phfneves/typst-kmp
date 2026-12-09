@@ -9,6 +9,15 @@ can move text by a pixel, and pixel-compared goldens have to be regenerated with
 | 0.1.0-alpha02 | 0.15 | 2026-10-08 |
 | 0.1.0-alpha01 | 0.15 | 2026-09-03 |
 
+## Unreleased
+
+### Added
+
+* `Typst.evictCache(maxAge = 0)` frees what Typst memoised from recent compilations. The cache is
+  shared by the whole process and `close()` never emptied it; each compilation trimmed it only
+  while compiling, so the results of the last ones (decoded images and evaluated data included)
+  stayed resident until something compiled again.
+
 ## 0.1.0-alpha03 — 2026-10-13
 
 ### Breaking

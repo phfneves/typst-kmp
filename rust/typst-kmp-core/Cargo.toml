@@ -30,3 +30,7 @@ default = ["embed-fonts"]
 # Embeds the typst-assets font bundle (DejaVu Sans Mono, Libertinus Serif, New Computer Modern).
 # Costs roughly 10 MB per platform artifact; turn it off and supply fonts from Kotlin instead.
 embed-fonts = ["dep:typst-assets"]
+
+[dev-dependencies]
+# Same major as the one Typst links, so the test memoises into the very cache evict_cache empties.
+comemo = "0.5"

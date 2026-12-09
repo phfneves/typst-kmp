@@ -15,7 +15,9 @@
  *    resolve one relatively.
  *
  * Requests:  { id, op: "init"|"addFont"|"vfsPut"|"vfsPutPackage"|"vfsRemove"|"vfsClearFiles"|
- *                       "vfsClearPackages"|"inspect"|"compile", text?, bytes?, lengths? }
+ *                       "vfsClearPackages"|"evictCache"|"inspect"|"compile", text?, bytes?,
+ *                       lengths? }
+ *            "evictCache" carries the maximum age, in decimal, in `text`.
  *            `lengths` comes with "compile" only: it splits `bytes` into the request's files.
  * Replies:   { id, ok: true, count?, json?, blobs? } | { id, ok: false, error, fatal? }
  */
@@ -80,6 +82,9 @@ async function handle(request) {
             return { count: alive().vfsClearFiles() };
         case 'vfsClearPackages':
             return { count: alive().vfsClearPackages() };
+        case 'evictCache':
+            alive().evictCache(Number(request.text));
+            return {};
         case 'inspect':
             return { json: alive().inspect() };
         case 'compile': {

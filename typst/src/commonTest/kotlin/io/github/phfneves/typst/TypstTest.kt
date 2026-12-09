@@ -317,6 +317,25 @@ class TypstTest {
     }
 
     @Test
+    fun stillCompilesAfterTheCacheIsEvicted() = runTest {
+        Typst.create().use { typst ->
+            val request = CompileRequest.of("Hello")
+            assertIs<CompileResult.Success>(typst.compile(request))
+
+            typst.evictCache()
+
+            assertIs<CompileResult.Success>(typst.compile(request))
+        }
+    }
+
+    @Test
+    fun evictCacheRejectsANegativeAge() = runTest {
+        Typst.create().use { typst ->
+            assertFailsWith<IllegalArgumentException> { typst.evictCache(-1) }
+        }
+    }
+
+    @Test
     fun closingDuringACompilationLetsItFinish() = runTest {
         lateinit var typst: Typst
         val config = TypstConfig(

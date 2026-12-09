@@ -209,6 +209,21 @@ pub extern "system" fn Java_io_github_phfneves_typst_internal_TypstNative_vfsCle
     })
 }
 
+/// Evicts from Typst's process-wide memoisation cache every result unused for more than
+/// `max_age` compilations; `0` empties it.
+#[no_mangle]
+pub extern "system" fn Java_io_github_phfneves_typst_internal_TypstNative_evictCache<'local>(
+    mut env: JNIEnv<'local>,
+    _this: JObject<'local>,
+    max_age: jint,
+) {
+    guard(&mut env, (), |_| {
+        let max_age = usize::try_from(max_age).map_err(|_| "maxAge must not be negative")?;
+        typst_kmp_core::evict_cache(max_age);
+        Ok(())
+    })
+}
+
 /// Returns what the engine holds, as JSON.
 #[no_mangle]
 pub extern "system" fn Java_io_github_phfneves_typst_internal_TypstNative_inspect<'local>(

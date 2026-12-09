@@ -52,6 +52,10 @@ internal actual class NativeEngine private constructor(private val worker: Worke
 
     actual suspend fun vfsClearPackages(): Int = call("vfsClearPackages").count
 
+    actual suspend fun evictCache(maxAge: Int) {
+        call("evictCache", text = maxAge.toString())
+    }
+
     actual suspend fun inspect(): String = call("inspect").json
 
     actual suspend fun compile(requestJson: String, files: List<ByteArray>): NativeResult {

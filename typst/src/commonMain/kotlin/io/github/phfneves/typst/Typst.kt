@@ -183,6 +183,24 @@ public class Typst private constructor(
     }
 
     /**
+     * Frees what Typst memoised from recent compilations: every result unused for more than
+     * [maxAge] compilations, or all of it with the default `0`.
+     *
+     * Typst caches layout, evaluated data and decoded images in one cache shared by the whole
+     * process, not by this instance, so this affects every [Typst] alive and [close] does not
+     * empty it. Each compilation already trims what went unused for ten compilations, but only
+     * while compiling: what the last ones cached stays resident until something compiles again.
+     * Call this when compilations stop for a while, or when the process is short of memory.
+     *
+     * Safe alongside running compilations, which only lose cached work and redo it. On the web
+     * the cache lives in this instance's worker, so there it affects this instance alone.
+     */
+    public suspend fun evictCache(maxAge: Int = 0): Unit = tracked {
+        require(maxAge >= 0) { "maxAge must not be negative: $maxAge" }
+        withContext(Dispatchers.Default) { engine.evictCache(maxAge) }
+    }
+
+    /**
      * Lists the files the instance keeps — those fetched through [TypstConfig.fileResolver] —
      * sorted by path, with their sizes. Packages are listed by [listPackages] instead.
      */
