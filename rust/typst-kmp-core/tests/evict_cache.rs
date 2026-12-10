@@ -17,10 +17,18 @@ fn counted(value: u32) -> u32 {
 fn evicting_with_age_zero_forgets_every_memoised_result() {
     counted(7);
     counted(7);
-    assert_eq!(CALLS.load(Ordering::SeqCst), 1, "the second call should come from the cache");
+    assert_eq!(
+        CALLS.load(Ordering::SeqCst),
+        1,
+        "the second call should come from the cache"
+    );
 
     typst_kmp_core::evict_cache(0);
     counted(7);
 
-    assert_eq!(CALLS.load(Ordering::SeqCst), 2, "the cache should have been emptied");
+    assert_eq!(
+        CALLS.load(Ordering::SeqCst),
+        2,
+        "the cache should have been emptied"
+    );
 }
