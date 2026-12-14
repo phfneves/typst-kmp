@@ -10,6 +10,16 @@ can move text by a pixel, and pixel-compared goldens have to be regenerated with
 | 0.1.0-alpha02 | 0.15 | 2026-10-08 |
 | 0.1.0-alpha01 | 0.15 | 2026-09-03 |
 
+## Unreleased
+
+### Fixed
+
+* The Linux JVM natives load on glibc 2.28 and later again (Debian 10, Ubuntu 20.04, RHEL 8).
+  0.1.0-alpha04 was built against the glibc of Ubuntu 26.04 and required 2.43, so on older
+  distributions `Typst.create()` failed with `NoClassDefFoundError: Could not initialize class
+  TypstNative`. The release build now pins the glibc it links against and fails if the library
+  needs a newer one.
+
 ## 0.1.0-alpha04 — 2026-12-09
 
 ### Added

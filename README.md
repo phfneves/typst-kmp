@@ -114,6 +114,8 @@ alongside the page — see [Web](#web).
 | `windows-aarch64` | `typst_kmp_jni.dll` |
 | `all` | every one of the above, in a single ~200 MB jar |
 
+The Linux libraries need glibc 2.28 or later (Debian 10, Ubuntu 20.04, RHEL 8); musl is not supported.
+
 Use `all` only when one build has to run everywhere — a desktop application shipped as a single
 cross-platform bundle. For anything that knows its own target, a single classifier keeps the
 download to one library instead of six.
